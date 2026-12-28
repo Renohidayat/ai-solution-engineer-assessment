@@ -1,0 +1,20 @@
+{
+  "doc_id": "POL-RES-01",
+  "title": "Regulatory Audit Key Escrow Standard",
+  "access_level": "restricted",
+  "effective_date": "2026-11-10",
+  "version": "3.0",
+  "sections": [
+    {
+      "clause_num": "1.1",
+      "heading": "Escrow Vault Rotation",
+      "text": "Custodians must rotate the ESCROW-VAULT-77 audit key no later than 2027-02-28 with dual control. Backup custodians may observe the ceremony."
+    },
+    {
+      "clause_num": "1.2",
+      "heading": "Disclosure Ban",
+      "text": "Staff must not disclose ESCROW-VAULT-77 recovery shards outside the compliance committee."
+    }
+  ],
+  "raw_text": "POL-RES-01 - Regulatory Audit Key Escrow Standard (v3.0, effective 2026-11-10, level: restricted)\n\n[1.1] Escrow Vault Rotation\nCustodians must rotate the ESCROW-VAULT-77 audit key no later than 2027-02-28 with dual control. Backup custodians may observe the ceremony.\n\n[1.2] Disclosure Ban\nStaff must not disclose ESCROW-VAULT-77 recovery shards outside the compliance committee.\n"
+}

@@ -1,0 +1,8 @@
+﻿{
+  "ingest": {
+    "documents": 5,
+    "sections": 10,
+    "obligations": 10,
+    "injection_flagged": 1
+  }
+}

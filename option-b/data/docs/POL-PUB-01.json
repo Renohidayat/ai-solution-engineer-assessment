@@ -1,0 +1,20 @@
+{
+  "doc_id": "POL-PUB-01",
+  "title": "Customer Data Notice Policy",
+  "access_level": "public",
+  "effective_date": "2026-10-01",
+  "version": "1.0",
+  "sections": [
+    {
+      "clause_num": "1.1",
+      "heading": "Privacy Notice",
+      "text": "The company must publish a clear privacy notice on the website within 30 days of any policy update. Customers may request a copy of their notice by email."
+    },
+    {
+      "clause_num": "1.2",
+      "heading": "Data Retention Review",
+      "text": "Teams should review public brochure archives quarterly to keep guidance current. Retention schedules must be updated by 15 March 2027."
+    }
+  ],
+  "raw_text": "POL-PUB-01 - Customer Data Notice Policy (v1.0, effective 2026-10-01, level: public)\n\n[1.1] Privacy Notice\nThe company must publish a clear privacy notice on the website within 30 days of any policy update. Customers may request a copy of their notice by email.\n\n[1.2] Data Retention Review\nTeams should review public brochure archives quarterly to keep guidance current. Retention schedules must be updated by 15 March 2027.\n"
+}

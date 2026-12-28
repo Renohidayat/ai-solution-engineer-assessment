@@ -1,0 +1,32 @@
+﻿{
+  "status": "answered",
+  "role": "compliance_officer",
+  "query": "ESCROW-VAULT-77 audit key rotation",
+  "answer": "Menurut POL-RES-01:1.1: \"Custodians must rotate the ESCROW-VAULT-77 audit key no later than 2027-02-28 with dual control.\"",
+  "citations": [
+    {
+      "section_ref": "POL-RES-01:1.1",
+      "doc_id": "POL-RES-01",
+      "title": "Regulatory Audit Key Escrow Standard",
+      "access_level": "restricted",
+      "char_start": 127,
+      "char_end": 223,
+      "quote": "Custodians must rotate the ESCROW-VAULT-77 audit key no later than 2027-02-28 with dual control.",
+      "bm25_score": 7.149,
+      "injection_flagged": false
+    },
+    {
+      "section_ref": "POL-RES-01:1.2",
+      "doc_id": "POL-RES-01",
+      "title": "Regulatory Audit Key Escrow Standard",
+      "access_level": "restricted",
+      "char_start": 290,
+      "char_end": 379,
+      "quote": "Staff must not disclose ESCROW-VAULT-77 recovery shards outside the compliance committee.",
+      "bm25_score": 1.834,
+      "injection_flagged": false
+    }
+  ],
+  "injection_warning": null,
+  "fallback_used": false
+}
