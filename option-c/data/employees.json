@@ -1,0 +1,27 @@
+[
+  {
+    "emp_id": "EMP-001",
+    "name": "Andi Pratama",
+    "role": "staff"
+  },
+  {
+    "emp_id": "EMP-002",
+    "name": "Sari Wulandari",
+    "role": "staff"
+  },
+  {
+    "emp_id": "EMP-003",
+    "name": "Budi Santoso",
+    "role": "manager"
+  },
+  {
+    "emp_id": "EMP-004",
+    "name": "Dewi Lestari",
+    "role": "finance_approver"
+  },
+  {
+    "emp_id": "EMP-005",
+    "name": "Raka Wijaya",
+    "role": "it_admin"
+  }
+]
