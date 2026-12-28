@@ -1,0 +1,38 @@
+[
+  {
+    "source_id": "SRC-CRM",
+    "name": "CRM Customers",
+    "domain": "crm",
+    "file": "crm_customers.csv",
+    "access_scope": "sales_team",
+    "owner": "tim-crm@contoh.internal",
+    "description": "Daftar pelanggan untuk tindak lanjut penjualan."
+  },
+  {
+    "source_id": "SRC-HR",
+    "name": "HR Employees",
+    "domain": "hr",
+    "file": "hr_employees.csv",
+    "access_scope": "all_staff",
+    "owner": null,
+    "description": "Data kepegawaian internal."
+  },
+  {
+    "source_id": "SRC-ORDERS",
+    "name": "Orders Ledger",
+    "domain": "orders",
+    "file": "orders.csv",
+    "access_scope": "ops_team",
+    "owner": "tim-ops@contoh.internal",
+    "description": null
+  },
+  {
+    "source_id": "SRC-LOGS",
+    "name": "Application Logs",
+    "domain": "logs",
+    "file": "app_logs.csv",
+    "access_scope": "all_staff",
+    "owner": null,
+    "description": null
+  }
+]
