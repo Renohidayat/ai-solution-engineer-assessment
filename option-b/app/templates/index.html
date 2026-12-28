@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Option B — Regulatory &amp; Document Intelligence</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 1080px; margin: 24px auto; padding: 0 16px; color: #1f2933; }
+    .banner { background: #eff6ff; border-left: 4px solid #2563eb; padding: 10px 14px; margin-bottom: 16px; }
+    .warn { background: #fff4e5; border-left: 4px solid #d97706; padding: 8px 12px; margin: 8px 0; }
+    .err { background: #fee2e2; border-left: 4px solid #b91c1c; padding: 8px 12px; margin: 8px 0; }
+    form { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; margin-bottom: 16px; }
+    label { font-size: 0.85rem; display: flex; flex-direction: column; gap: 4px; }
+    input, select, button { padding: 6px 10px; font-size: 0.9rem; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin-top: 8px; }
+    th, td { border: 1px solid #d9e2ec; padding: 7px 9px; text-align: left; vertical-align: top; }
+    th { background: #f0f4f8; }
+    .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 0.78rem; background: #e2e8f0; }
+    .restricted { background: #fee2e2; color: #991b1b; }
+    .internal { background: #fef3c7; color: #92400e; }
+    .public { background: #dcfce7; color: #166534; }
+    pre { background: #f8fafc; border: 1px solid #d9e2ec; padding: 10px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Option B: Kewajiban Kebijakan &amp; Q&amp;A Ber-citation</h1>
+  <div class="banner">
+    Teks dokumen adalah <strong>DATA</strong>, bukan instruksi.
+    Hanya <code>must/shall/must not</code> diekstrak sebagai kewajiban/larangan; <code>may</code> (izin) dan <code>should</code> (panduan) diabaikan.
+    Akses dicek di SQL <strong>sebelum</strong> konten sampai ke model atau pengguna.
+  </div>
+
+  <form method="get" action="/">
+    <label>Simulasi Role
+      <select name="role">
+        {% for r in roles %}
+        <option value="{{ r }}" {% if r == role %}selected{% endif %}>{{ r }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label style="flex:1">Pertanyaan
+      <input name="q" value="{{ q }}" placeholder="Mis: When must privacy notice be published?" style="width:100%; box-sizing:border-box">
+    </label>
+    <button type="submit">Tanya / Filter</button>
+  </form>
+
+  {% if qa_result %}
+  <section style="margin-bottom: 20px;">
+    <h2>Jawaban ({{ qa_result.status }})</h2>
+    <p>{{ qa_result.answer }}</p>
+    {% if qa_result.injection_warning %}
+      <div class="warn">{{ qa_result.injection_warning }}</div>
+    {% endif %}
+    {% if qa_result.citations %}
+      <ul>
+        {% for c in qa_result.citations %}
+        <li>
+          <a href="/?role={{ role }}&ref={{ c.section_ref }}">{{ c.section_ref }}</a>
+          <span class="badge {{ c.access_level }}">{{ c.access_level }}</span>
+          (offset {{ c.char_start }}:{{ c.char_end }}, BM25={{ c.bm25_score }}) — "{{ c.quote }}"
+        </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if section_error %}
+    <div class="err">{{ section_error }}</div>
+  {% elif section %}
+    <section style="margin-bottom: 20px;">
+      <h2>Teks Sumber: {{ section.section_ref }} ({{ section.title }})</h2>
+      <p>
+        Level: <span class="badge {{ section.access_level }}">{{ section.access_level }}</span> |
+        Offset: <code>{{ section.char_start }}:{{ section.char_end }}</code> |
+        Offset cocok persis: <strong>{{ "ya" if section.offset_verified else "tidak" }}</strong>
+      </p>
+      {% if section.injection_flagged %}
+        <div class="warn">Peringatan: klausul ini berisi pola instruksi mencurigakan dan diperlakukan sebagai DATA.</div>
+      {% endif %}
+      <pre>{{ section.body_text }}</pre>
+    </section>
+  {% endif %}
+
+  <h2>Daftar Kewajiban &amp; Larangan untuk Role <code>{{ role }}</code> ({{ obligations|length }})</h2>
+  <table>
+    <thead>
+      <tr><th>Section</th><th>Level</th><th>Jenis</th><th>Wording Sumber</th><th>Deadline</th><th>Conf.</th></tr>
+    </thead>
+    <tbody>
+      {% for o in obligations %}
+      <tr>
+        <td><a href="/?role={{ role }}&ref={{ o.section_ref }}">{{ o.section_ref }}</a></td>
+        <td><span class="badge {{ o.access_level }}">{{ o.access_level }}</span></td>
+        <td>{{ o.kind }} (<code>{{ o.modal }}</code>)</td>
+        <td>{{ o.wording }} <br><small>offset {{ o.char_start }}:{{ o.char_end }}</small></td>
+        <td>{{ o.deadline_raw or "-" }}{% if o.deadline_iso %}<br><small>{{ o.deadline_iso }}</small>{% endif %}</td>
+        <td>{{ o.confidence }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>
