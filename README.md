@@ -106,8 +106,14 @@ Tiap opsi berdiri sendiri dan tidak saling import; yang dipakai bersama hanya `s
 - Masking log di `shared/logsafe.py` berbasis regex: hanya jaring pengaman (tidak mendeteksi nama orang/alamat dan tidak memfilter log library seperti uvicorn).
 - SQLite dipakai untuk satu mesin, tidak ditujukan untuk banyak penulis bersamaan.
 
+## Dokumen Wajib
+
+- [`TECHNICAL_DECISION_NOTE.md`](TECHNICAL_DECISION_NOTE.md) — ringkasan arsitektur, keputusan desain, trade-off, dan keterbatasan (≤ 6 halaman).
+- [`AI_USAGE_NOTE.md`](AI_USAGE_NOTE.md) — disclosure resmi penggunaan AI beserta waktu asli per tahap (≤ 1 halaman).
+
 ## Penggunaan AI
 
-- **Claude (claude.ai)**: menyusun struktur fondasi awal repo (`AGENTS.md`, `shared/`, `run_tests.py`, `requirements.txt`, README kerangka, test awal `shared/`, dan prompt kerja).
-- **Gemini (via Google Antigravity)**: mengimplementasikan vertical slice Option A, B, C, dan D beserta generator sintetis, test pytest, bukti eksekusi, CI workflow, dan verifikasi akhir dengan prinsip kode minimal (`ponytail` mode `full`).
+- Ringkasan lengkap dan waktu asli per tahap tersedia di [`AI_USAGE_NOTE.md`](AI_USAGE_NOTE.md).
+- **Claude (claude.ai)**: menyusun struktur fondasi awal repo (`shared/`, `run_tests.py`, `requirements.txt`, README kerangka, test awal `shared/`, dan prompt kerja; `AGENTS.md` sudah dihapus dari `main`).
+- **Gemini (via Google Antigravity)**: mengimplementasikan vertical slice Option A, B, C, dan D beserta generator sintetis, test pytest, bukti eksekusi, CI workflow, dokumen keputusan teknis, dan verifikasi akhir dengan prinsip kode minimal (`ponytail` mode `full`).
 - Seluruh output AI diverifikasi dengan menjalankan test suite dan CLI aktual di repositori ini; catatan belajar defense lokal disimpan di `study/` (tidak di-commit).
