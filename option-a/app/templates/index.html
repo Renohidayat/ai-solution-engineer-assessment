@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Option A — Antrean Review Fraud &amp; Risk</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 1080px; margin: 24px auto; padding: 0 16px; color: #1f2933; }
+    .banner { background: #fff4e5; border-left: 4px solid #d97706; padding: 10px 14px; margin-bottom: 16px; }
+    .meta { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; font-size: 0.92rem; color: #52606d; }
+    form { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; margin-bottom: 16px; }
+    label { font-size: 0.85rem; display: flex; flex-direction: column; gap: 4px; }
+    input, select, button { padding: 6px 10px; font-size: 0.9rem; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+    th, td { border: 1px solid #d9e2ec; padding: 7px 9px; text-align: left; }
+    th { background: #f0f4f8; }
+    .tag { display: inline-block; background: #e6f0ff; color: #1d4ed8; padding: 2px 6px; border-radius: 4px; margin: 1px 2px 1px 0; font-size: 0.78rem; }
+    .fam { background: #e6f7ee; color: #047857; }
+    .box { background: #f8fafc; border: 1px solid #d9e2ec; padding: 10px 14px; margin-top: 18px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Option A: Antrean Review Prioritas</h1>
+  <div class="banner">
+    <strong>Penting:</strong> {{ result.disclaimer }}
+  </div>
+
+  <form method="get" action="/">
+    <label>As-Of (UTC)
+      <input name="as_of" value="{{ result.as_of }}" size="22">
+    </label>
+    <label>Metode Urut
+      <select name="method">
+        <option value="rule" {% if result.method == 'rule' %}selected{% endif %}>rule-v1</option>
+        <option value="alt" {% if result.method == 'alt' %}selected{% endif %}>robust-zscore-v1</option>
+      </select>
+    </label>
+    <label>Limit
+      <input name="limit" type="number" min="1" max="240" value="{{ limit }}" style="width:72px">
+    </label>
+    <button type="submit">Terapkan</button>
+  </form>
+
+  <div class="meta">
+    <span>Versi: <strong>{{ result.method_version }}</strong></span>
+    <span>Total pelanggan: <strong>{{ result.total_customers }}</strong></span>
+    <span>Karantina ingestion: <strong>{{ quarantine.total }}</strong> baris</span>
+    <span>Overlap top-{{ result.comparison.top_k }} (rule vs alt): <strong>{{ result.comparison.top_k_overlap }}/{{ result.comparison.top_k }}</strong> (Spearman ρ = {{ result.comparison.spearman_rho }})</span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Pelanggan</th>
+        <th>Rule</th>
+        <th>Alt (Z-Score)</th>
+        <th>Reason Codes</th>
+        <th>legacy_blocked (konteks)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in result.queue %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td><a href="/customers/{{ row.customer_id }}?as_of={{ result.as_of }}">{{ row.customer_id }}</a></td>
+        <td><strong>{{ row.rule_score }}</strong></td>
+        <td>{{ row.alt_score }}</td>
+        <td>
+          {% for code in row.reason_codes %}
+            <span class="tag {% if code == 'FAMILY_SHARED_TOLERATED' %}fam{% endif %}">{{ code }}</span>
+          {% endfor %}
+        </td>
+        <td>{{ "ya" if row.legacy_blocked else "tidak" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="box">
+    <strong>Perbandingan Metode (bukan akurasi):</strong>
+    {{ result.comparison.note }}
+    Jaccard top-{{ result.comparison.top_k }}: <strong>{{ result.comparison.top_k_jaccard }}</strong>.
+    Selisih terbesar:
+    {% for d in result.comparison.largest_disagreements %}
+      <a href="/customers/{{ d.customer_id }}?as_of={{ result.as_of }}">{{ d.customer_id }}</a> (rule={{ d.rule_score }}, alt={{ d.alt_score }}){% if not loop.last %}, {% endif %}
+    {% endfor %}.
+  </div>
+</body>
+</html>

@@ -1,0 +1,522 @@
+{
+  "as_of": "2026-11-30T23:59:59Z",
+  "method": "rule",
+  "method_version": "rule-v1",
+  "disclaimer": "Skor adalah prioritas review manusia, bukan bukti fraud. legacy_blocked bukan ground truth.",
+  "total_customers": 240,
+  "comparison": {
+    "rule_method": "rule-v1",
+    "alt_method": "robust-zscore-v1",
+    "top_k": 20,
+    "top_k_overlap": 18,
+    "top_k_jaccard": 0.818,
+    "spearman_rho": 0.489,
+    "largest_disagreements": [
+      {
+        "customer_id": "CUST-0021",
+        "rule_score": 0,
+        "alt_score": 54,
+        "diff": 54
+      },
+      {
+        "customer_id": "CUST-0026",
+        "rule_score": 0,
+        "alt_score": 38,
+        "diff": 38
+      },
+      {
+        "customer_id": "CUST-0042",
+        "rule_score": 0,
+        "alt_score": 35,
+        "diff": 35
+      },
+      {
+        "customer_id": "CUST-0174",
+        "rule_score": 0,
+        "alt_score": 33,
+        "diff": 33
+      },
+      {
+        "customer_id": "CUST-0113",
+        "rule_score": 0,
+        "alt_score": 32,
+        "diff": 32
+      }
+    ],
+    "note": "Ini perbandingan urutan prioritas antar dua metode tanpa klaim akurasi."
+  },
+  "queue": [
+    {
+      "customer_id": "CUST-0001",
+      "segment": "regular",
+      "score": 100,
+      "rule_score": 100,
+      "alt_score": 96,
+      "reason_codes": [
+        "HIGH_TX_VELOCITY_24H",
+        "AMOUNT_SPIKE_HIGH",
+        "REPEATED_LOGIN_FAIL",
+        "SUSPICIOUS_SHARED_DEVICE",
+        "FOREIGN_OR_LARGE_CASHOUT"
+      ],
+      "method_version": "rule-v1",
+      "legacy_blocked": 0,
+      "features": {
+        "tx_velocity_24h": 6,
+        "amount_spike_ratio": 7.5,
+        "failed_login_ratio_7d": 0.5,
+        "shared_device_excess": 5,
+        "foreign_or_large_cashout_7d": 4
+      },
+      "family_tolerated": false
+    },
+    {
+      "customer_id": "CUST-0002",
+      "segment": "regular",
+      "score": 100,
+      "rule_score": 100,
+      "alt_score": 96,
+      "reason_codes": [
+        "HIGH_TX_VELOCITY_24H",
+        "AMOUNT_SPIKE_HIGH",
+        "REPEATED_LOGIN_FAIL",
+        "SUSPICIOUS_SHARED_DEVICE",
+        "FOREIGN_OR_LARGE_CASHOUT"
+      ],
+      "method_version": "rule-v1",
+      "legacy_blocked": 0,
+      "features": {
+        "tx_velocity_24h": 5,
+        "amount_spike_ratio": 6.81,
+        "failed_login_ratio_7d": 0.67,
+        "shared_device_excess": 5,
+        "foreign_or_large_cashout_7d": 5
+      },
+      "family_tolerated": false
+    },
+    {
+      "customer_id": "CUST-0004",
+      "segment": "new",
+      "score": 100,
+      "rule_score": 100,
+      "alt_score": 97,
+      "reason_codes": [
+        "HIGH_TX_VELOCITY_24H",
+        "AMOUNT_SPIKE_HIGH",
+        "REPEATED_LOGIN_FAIL",
+        "SUSPICIOUS_SHARED_DEVICE",
+        "FOREIGN_OR_LARGE_CASHOUT"
+      ],
+      "method_version": "rule-v1",
+      "legacy_blocked": 1,
+      "features": {
+        "tx_velocity_24h": 6,
+        "amount_spike_ratio": 7.15,
+        "failed_login_ratio_7d": 0.6,
+        "shared_device_excess": 5,
+        "foreign_or_large_cashout_7d": 8
+      },
+      "family_tolerated": false
+    },
+    {
+      "customer_id": "CUST-0005",
+      "segment": "new",
+      "score": 100,
+      "rule_score": 100,
+      "alt_score": 97,
+      "reason_codes": [
+        "HIGH_TX_VELOCITY_24H",
+        "AMOUNT_SPIKE_HIGH",
+        "REPEATED_LOGIN_FAIL",
+        "SUSPICIOUS_SHARED_DEVICE",
+        "FOREIGN_OR_LARGE_CASHOUT"
+      ],
+      "method_version": "rule-v1",
+      "legacy_blocked": 0,
+      "features": {
+        "tx_velocity_24h": 7,
+        "amount_spike_ratio": 7.28,
+        "failed_login_ratio_7d": 0.75,
+        "shared_device_excess": 5,
+        "foreign_or_large_cashout_7d": 6
+      },
+      "family_tolerated": false
+    },
+    {
+      "customer_id": "CUST-0009",
+      "segment": "regular",
+      "score": 100,
+      "rule_score": 100,
+      "alt_score": 96,
+      "reason_codes": [
+        "HIGH_TX_VELOCITY_24H",
+        "AMOUNT_SPIKE_HIGH",
+        "REPEATED_LOGIN_FAIL",
+        "SUSPICIOUS_SHARED_DEVICE",
+        "FOREIGN_OR_LARGE_CASHOUT"
+      ],
+      "method_version": "rule-v1",
+      "legacy_blocked": 0,
+      "features": {
+        "tx_velocity_24h": 5,
+        "amount_spike_ratio": 7.72,
+        "failed_login_ratio_7d": 0.75,
+        "shared_device_excess": 5,
+        "foreign_or_large_cashout_7d": 4
+      },
+      "family_tolerated": false
+    },
+    {
+      "customer_id": "CUST-0011",
+      "segment": "regular",
+      "score": 100,
+      "rule_score": 100,
+      "alt_score": 96,
+      "reason_codes": [
+        "HIGH_TX_VELOCITY_24H",
+        "AMOUNT_SPIKE_HIGH",
+        "REPEATED_LOGIN_FAIL",
+        "SUSPICIOUS_SHARED_DEVICE",
+        "FOREIGN_OR_LARGE_CASHOUT"
+      ],
+      "method_version": "rule-v1",
+      "legacy_blocked": 1,
+      "features": {
+        "tx_velocity_24h": 7,
+        "amount_spike_ratio": 6.82,
+        "failed_login_ratio_7d": 0.67,
+        "shared_device_excess": 5,
+        "foreign_or_large_cashout_7d": 3
+      },
+      "family_tolerated": false
+    },
+    {
+      "customer_id": "CUST-0013",
+      "segment": "regular",
+      "score": 100,
+      "rule_score": 100,
+      "alt_score": 97,
+      "reason_codes": [
+        "HIGH_TX_VELOCITY_24H",
+        "AMOUNT_SPIKE_HIGH",
+        "REPEATED_LOGIN_FAIL",
+        "SUSPICIOUS_SHARED_DEVICE",
+        "FOREIGN_OR_LARGE_CASHOUT"
+      ],
+      "method_version": "rule-v1",
+      "legacy_blocked": 1,
+      "features": {
+        "tx_velocity_24h": 7,
+        "amount_spike_ratio": 6.23,
+        "failed_login_ratio_7d": 0.67,
+        "shared_device_excess": 5,
+        "foreign_or_large_cashout_7d": 7
+      },
+      "family_tolerated": false
+    },
+    {
+      "customer_id": "CUST-0014",
+      "segment": "regular",
+      "score": 100,
+      "rule_score": 100,
+      "alt_score": 96,
+      "reason_codes": [
+        "HIGH_TX_VELOCITY_24H",
+        "AMOUNT_SPIKE_HIGH",
+        "REPEATED_LOGIN_FAIL",
+        "SUSPICIOUS_SHARED_DEVICE",
+        "FOREIGN_OR_LARGE_CASHOUT"
+      ],
+      "method_version": "rule-v1",
+      "legacy_blocked": 0,
+      "features": {
+        "tx_velocity_24h": 5,
+        "amount_spike_ratio": 7.99,
+        "failed_login_ratio_7d": 0.67,
+        "shared_device_excess": 5,
+        "foreign_or_large_cashout_7d": 3
+      },
+      "family_tolerated": false
+    },
+    {
+      "customer_id": "CUST-0015",
+      "segment": "merchant",
+      "score": 100,
+      "rule_score": 100,
+      "alt_score": 97,
+      "reason_codes": [
+        "HIGH_TX_VELOCITY_24H",
+        "AMOUNT_SPIKE_HIGH",
+        "REPEATED_LOGIN_FAIL",
+        "SUSPICIOUS_SHARED_DEVICE",
+        "FOREIGN_OR_LARGE_CASHOUT"
+      ],
+      "method_version": "rule-v1",
+      "legacy_blocked": 0,
+      "features": {
+        "tx_velocity_24h": 6,
+        "amount_spike_ratio": 8.09,
+        "failed_login_ratio_7d": 0.5,
+        "shared_device_excess": 5,
+        "foreign_or_large_cashout_7d": 9
+      },
+      "family_tolerated": false
+    },
+    {
+      "customer_id": "CUST-0016",
+      "segment": "new",
+      "score": 100,
+      "rule_score": 100,
+      "alt_score": 96,
+      "reason_codes": [
+        "HIGH_TX_VELOCITY_24H",
+        "AMOUNT_SPIKE_HIGH",
+        "REPEATED_LOGIN_FAIL",
+        "SUSPICIOUS_SHARED_DEVICE",
+        "FOREIGN_OR_LARGE_CASHOUT"
+      ],
+      "method_version": "rule-v1",
+      "legacy_blocked": 1,
+      "features": {
+        "tx_velocity_24h": 7,
+        "amount_spike_ratio": 7.99,
+        "failed_login_ratio_7d": 0.6,
+        "shared_device_excess": 5,
+        "foreign_or_large_cashout_7d": 5
+      },
+      "family_tolerated": false
+    },
+    {
+      "customer_id": "CUST-0017",
+      "segment": "regular",
+      "score": 100,
+      "rule_score": 100,
+      "alt_score": 97,
+      "reason_codes": [
+        "HIGH_TX_VELOCITY_24H",
+        "AMOUNT_SPIKE_HIGH",
+        "REPEATED_LOGIN_FAIL",
+        "SUSPICIOUS_SHARED_DEVICE",
+        "FOREIGN_OR_LARGE_CASHOUT"
+      ],
+      "method_version": "rule-v1",
+      "legacy_blocked": 0,
+      "features": {
+        "tx_velocity_24h": 6,
+        "amount_spike_ratio": 8.14,
+        "failed_login_ratio_7d": 1.0,
+        "shared_device_excess": 5,
+        "foreign_or_large_cashout_7d": 2
+      },
+      "family_tolerated": false
+    },
+    {
+      "customer_id": "CUST-0018",
+      "segment": "new",
+      "score": 100,
+      "rule_score": 100,
+      "alt_score": 96,
+      "reason_codes": [
+        "HIGH_TX_VELOCITY_24H",
+        "AMOUNT_SPIKE_HIGH",
+        "REPEATED_LOGIN_FAIL",
+        "SUSPICIOUS_SHARED_DEVICE",
+        "FOREIGN_OR_LARGE_CASHOUT"
+      ],
+      "method_version": "rule-v1",
+      "legacy_blocked": 0,
+      "features": {
+        "tx_velocity_24h": 5,
+        "amount_spike_ratio": 7.39,
+        "failed_login_ratio_7d": 0.75,
+        "shared_device_excess": 5,
+        "foreign_or_large_cashout_7d": 4
+      },
+      "family_tolerated": false
+    },
+    {
+      "customer_id": "CUST-0003",
+      "segment": "merchant",
+      "score": 90,
+      "rule_score": 90,
+      "alt_score": 95,
+      "reason_codes": [
+        "HIGH_TX_VELOCITY_24H",
+        "AMOUNT_SPIKE_HIGH",
+        "SOME_LOGIN_FAIL",
+        "SUSPICIOUS_SHARED_DEVICE",
+        "FOREIGN_OR_LARGE_CASHOUT"
+      ],
+      "method_version": "rule-v1",
+      "legacy_blocked": 1,
+      "features": {
+        "tx_velocity_24h": 6,
+        "amount_spike_ratio": 6.6,
+        "failed_login_ratio_7d": 0.25,
+        "shared_device_excess": 5,
+        "foreign_or_large_cashout_7d": 4
+      },
+      "family_tolerated": false
+    },
+    {
+      "customer_id": "CUST-0006",
+      "segment": "regular",
+      "score": 90,
+      "rule_score": 90,
+      "alt_score": 95,
+      "reason_codes": [
+        "HIGH_TX_VELOCITY_24H",
+        "AMOUNT_SPIKE_HIGH",
+        "SOME_LOGIN_FAIL",
+        "SUSPICIOUS_SHARED_DEVICE",
+        "FOREIGN_OR_LARGE_CASHOUT"
+      ],
+      "method_version": "rule-v1",
+      "legacy_blocked": 0,
+      "features": {
+        "tx_velocity_24h": 5,
+        "amount_spike_ratio": 7.35,
+        "failed_login_ratio_7d": 0.33,
+        "shared_device_excess": 5,
+        "foreign_or_large_cashout_7d": 4
+      },
+      "family_tolerated": false
+    },
+    {
+      "customer_id": "CUST-0007",
+      "segment": "regular",
+      "score": 90,
+      "rule_score": 90,
+      "alt_score": 95,
+      "reason_codes": [
+        "HIGH_TX_VELOCITY_24H",
+        "AMOUNT_SPIKE_HIGH",
+        "SOME_LOGIN_FAIL",
+        "SUSPICIOUS_SHARED_DEVICE",
+        "FOREIGN_OR_LARGE_CASHOUT"
+      ],
+      "method_version": "rule-v1",
+      "legacy_blocked": 1,
+      "features": {
+        "tx_velocity_24h": 6,
+        "amount_spike_ratio": 6.51,
+        "failed_login_ratio_7d": 0.33,
+        "shared_device_excess": 5,
+        "foreign_or_large_cashout_7d": 5
+      },
+      "family_tolerated": false
+    },
+    {
+      "customer_id": "CUST-0008",
+      "segment": "new",
+      "score": 90,
+      "rule_score": 90,
+      "alt_score": 95,
+      "reason_codes": [
+        "HIGH_TX_VELOCITY_24H",
+        "AMOUNT_SPIKE_HIGH",
+        "SOME_LOGIN_FAIL",
+        "SUSPICIOUS_SHARED_DEVICE",
+        "FOREIGN_OR_LARGE_CASHOUT"
+      ],
+      "method_version": "rule-v1",
+      "legacy_blocked": 1,
+      "features": {
+        "tx_velocity_24h": 7,
+        "amount_spike_ratio": 7.72,
+        "failed_login_ratio_7d": 0.33,
+        "shared_device_excess": 5,
+        "foreign_or_large_cashout_7d": 2
+      },
+      "family_tolerated": false
+    },
+    {
+      "customer_id": "CUST-0010",
+      "segment": "new",
+      "score": 90,
+      "rule_score": 90,
+      "alt_score": 96,
+      "reason_codes": [
+        "HIGH_TX_VELOCITY_24H",
+        "AMOUNT_SPIKE_HIGH",
+        "SOME_LOGIN_FAIL",
+        "SUSPICIOUS_SHARED_DEVICE",
+        "FOREIGN_OR_LARGE_CASHOUT"
+      ],
+      "method_version": "rule-v1",
+      "legacy_blocked": 0,
+      "features": {
+        "tx_velocity_24h": 6,
+        "amount_spike_ratio": 8.29,
+        "failed_login_ratio_7d": 0.33,
+        "shared_device_excess": 5,
+        "foreign_or_large_cashout_7d": 7
+      },
+      "family_tolerated": false
+    },
+    {
+      "customer_id": "CUST-0012",
+      "segment": "regular",
+      "score": 90,
+      "rule_score": 90,
+      "alt_score": 95,
+      "reason_codes": [
+        "HIGH_TX_VELOCITY_24H",
+        "AMOUNT_SPIKE_HIGH",
+        "SOME_LOGIN_FAIL",
+        "SUSPICIOUS_SHARED_DEVICE",
+        "FOREIGN_OR_LARGE_CASHOUT"
+      ],
+      "method_version": "rule-v1",
+      "legacy_blocked": 0,
+      "features": {
+        "tx_velocity_24h": 5,
+        "amount_spike_ratio": 7.24,
+        "failed_login_ratio_7d": 0.33,
+        "shared_device_excess": 5,
+        "foreign_or_large_cashout_7d": 3
+      },
+      "family_tolerated": false
+    },
+    {
+      "customer_id": "CUST-0019",
+      "segment": "merchant",
+      "score": 0,
+      "rule_score": 0,
+      "alt_score": 9,
+      "reason_codes": [
+        "FAMILY_SHARED_TOLERATED"
+      ],
+      "method_version": "rule-v1",
+      "legacy_blocked": 0,
+      "features": {
+        "tx_velocity_24h": 0,
+        "amount_spike_ratio": 1.1,
+        "failed_login_ratio_7d": 0.0,
+        "shared_device_excess": 0,
+        "foreign_or_large_cashout_7d": 0
+      },
+      "family_tolerated": true
+    },
+    {
+      "customer_id": "CUST-0020",
+      "segment": "regular",
+      "score": 0,
+      "rule_score": 0,
+      "alt_score": 0,
+      "reason_codes": [
+        "FAMILY_SHARED_TOLERATED"
+      ],
+      "method_version": "rule-v1",
+      "legacy_blocked": 0,
+      "features": {
+        "tx_velocity_24h": 0,
+        "amount_spike_ratio": 0.86,
+        "failed_login_ratio_7d": 0.0,
+        "shared_device_excess": 0,
+        "foreign_or_large_cashout_7d": 0
+      },
+      "family_tolerated": true
+    }
+  ]
+}
