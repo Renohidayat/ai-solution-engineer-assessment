@@ -1,0 +1,23 @@
+{
+  "invoice_payment": {
+    "high_amount_threshold_idr": 10000000,
+    "high_amount_role": "finance_approver",
+    "default_role": "manager",
+    "consequential": true
+  },
+  "system_access": {
+    "production_role": "it_admin",
+    "staging_role": "manager",
+    "consequential": true
+  },
+  "leave_request": {
+    "default_role": "manager",
+    "consequential": false
+  },
+  "equipment_request": {
+    "high_amount_threshold_idr": 5000000,
+    "high_amount_role": "finance_approver",
+    "default_role": "manager",
+    "consequential": true
+  }
+}

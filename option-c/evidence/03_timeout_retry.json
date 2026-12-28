@@ -1,0 +1,26 @@
+{
+  "request_id": "WF-F34371D6",
+  "idempotency_key": "REQ-001",
+  "steps": [
+    {
+      "step": "manager_approve_high_invoice",
+      "denied": "Role 'manager' tidak berhak menyetujui request ini (wajib 'finance_approver')."
+    },
+    {
+      "step": "finance_approve",
+      "status": "APPROVED"
+    },
+    {
+      "step": "execute_timeout_after_commit",
+      "status": "FAILED_RETRYABLE",
+      "error": "Timeout setelah tool 'erp_payment' memproses aksi."
+    },
+    {
+      "step": "retry_after_timeout",
+      "status": "COMPLETED",
+      "deduplicated": true,
+      "external_ref": "ERP_PAYMENT-146EB3"
+    }
+  ],
+  "tool_ledger_rows_for_REQ_001": 1
+}

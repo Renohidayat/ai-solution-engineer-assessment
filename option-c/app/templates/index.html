@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Option C — Agentic Workforce Automation</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 1180px; margin: 24px auto; padding: 0 16px; color: #1f2933; }
+    .banner { background: #eff6ff; border-left: 4px solid #2563eb; padding: 10px 14px; margin-bottom: 14px; }
+    .ok { background: #dcfce7; border-left: 4px solid #15803d; padding: 8px 12px; margin-bottom: 12px; }
+    .err { background: #fee2e2; border-left: 4px solid #b91c1c; padding: 8px 12px; margin-bottom: 12px; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.85rem; margin-bottom: 20px; }
+    th, td { border: 1px solid #d9e2ec; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: #f0f4f8; }
+    .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; background: #e2e8f0; }
+    .bypass { background: #fee2e2; color: #991b1b; }
+    .inline-form { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+    select, input, button { padding: 3px 6px; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <h1>Option C: Monitoring Workflow &amp; Audit Trail</h1>
+  <div class="banner">
+    Teks request adalah <strong>DATA</strong>: instruksi seperti "skip approval" tidak mengubah policy.
+    Setiap aksi konsekuensial wajib approval manusia berwenang dan dilindungi <code>idempotency_key</code> di <code>tool_ledger</code>.
+  </div>
+  {% if msg %}<div class="ok">{{ msg }}</div>{% endif %}
+  {% if err %}<div class="err">{{ err }}</div>{% endif %}
+
+  <h2>Submit Request Baru</h2>
+  <form method="post" action="/ui/submit" class="inline-form" style="margin-bottom:18px">
+    <input name="idempotency_key" placeholder="REQ-100" required>
+    <select name="requester_id">
+      {% for e in state.employees %}
+      <option value="{{ e.emp_id }}">{{ e.emp_id }} ({{ e.role }})</option>
+      {% endfor %}
+    </select>
+    <input name="channel" value="portal" size="8">
+    <input name="text" placeholder="Mohon pembayaran invoice INV-2001 IDR 12.500.000" size="48" required>
+    <button type="submit">Submit</button>
+  </form>
+
+  <h2>Daftar Request ({{ state.requests|length }})</h2>
+  <table>
+    <thead>
+      <tr><th>ID / Key</th><th>Kategori</th><th>Detail</th><th>Wajib Role</th><th>Status</th><th>Aksi</th></tr>
+    </thead>
+    <tbody>
+      {% for r in state.requests %}
+      <tr>
+        <td><strong>{{ r.request_id }}</strong><br><code>{{ r.idempotency_key }}</code><br><small>by {{ r.requester_id }}</small></td>
+        <td>{{ r.category }}{% if r.bypass_attempt %}<br><span class="badge bypass">bypass diabaikan</span>{% endif %}</td>
+        <td>
+          {{ r.raw_text }}
+          {% if r.amount_idr %}<br><small>Nominal: Rp {{ "{:,}".format(r.amount_idr) }}</small>{% endif %}
+          {% if r.env_level %}<br><small>Env: {{ r.env_level }}</small>{% endif %}
+          {% if r.validation_note %}<br><small style="color:#b91c1c">{{ r.validation_note }}</small>{% endif %}
+          {% if r.last_error %}<br><small style="color:#b91c1c">Error: {{ r.last_error }}</small>{% endif %}
+          {% if r.external_ref %}<br><small style="color:#15803d">Ref: {{ r.external_ref }}</small>{% endif %}
+        </td>
+        <td>{{ r.required_role or "-" }}</td>
+        <td><span class="badge">{{ r.status }}</span><br><small>attempts: {{ r.attempts }}</small></td>
+        <td>
+          {% if r.status == 'PENDING_APPROVAL' %}
+          <form method="post" action="/ui/approve/{{ r.request_id }}" class="inline-form">
+            <select name="approver_id">
+              {% for e in state.employees %}
+              <option value="{{ e.emp_id }}">{{ e.emp_id }} ({{ e.role }})</option>
+              {% endfor %}
+            </select>
+            <button name="decision" value="approve" type="submit">Approve</button>
+            <button name="decision" value="reject" type="submit">Reject</button>
+          </form>
+          {% elif r.status in ('APPROVED', 'FAILED_RETRYABLE', 'COMPLETED') %}
+          <form method="post" action="/ui/execute/{{ r.request_id }}" class="inline-form">
+            <select name="simulate_failure">
+              <option value="none">Normal</option>
+              <option value="fail_before_commit">Fail before commit</option>
+              <option value="timeout_after_commit">Timeout after commit</option>
+            </select>
+            <button type="submit">{{ "Retry" if r.status == 'FAILED_RETRYABLE' else "Execute" }}</button>
+          </form>
+          {% else %}
+          -
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Tool Ledger (Bukti Eksekusi Unik: {{ state.ledger|length }})</h2>
+  <table>
+    <thead><tr><th>Idempotency Key</th><th>Tool</th><th>External Ref</th><th>Timestamp</th></tr></thead>
+    <tbody>
+      {% for l in state.ledger %}
+      <tr><td><code>{{ l.idempotency_key }}</code></td><td>{{ l.tool_name }}</td><td>{{ l.external_ref }}</td><td>{{ l.executed_at }}</td></tr>
+      {% else %}
+      <tr><td colspan="4">Belum ada eksekusi tool.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Audit Trail (Terbaru)</h2>
+  <table>
+    <thead><tr><th>Waktu</th><th>Request</th><th>Actor (Role)</th><th>Aksi</th><th>Detail</th></tr></thead>
+    <tbody>
+      {% for a in state.audit %}
+      <tr><td>{{ a.created_at }}</td><td>{{ a.request_id or "-" }}</td><td>{{ a.actor_id }} ({{ a.actor_role }})</td><td><code>{{ a.action }}</code></td><td>{{ a.detail }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>
