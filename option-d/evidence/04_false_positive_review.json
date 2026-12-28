@@ -1,0 +1,8 @@
+{
+  "finding_id": "FND-06ABF691",
+  "column": "SRC-ORDERS.col_memo",
+  "pii_type": "email",
+  "status": "FALSE_POSITIVE",
+  "violations_before_rescan": 12,
+  "violations_after_rescan": 10
+}
