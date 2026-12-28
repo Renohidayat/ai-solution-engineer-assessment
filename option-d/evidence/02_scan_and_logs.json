@@ -1,0 +1,12 @@
+{
+  "scan": {
+    "sources_scanned": 4,
+    "findings": 15,
+    "violations": 12
+  },
+  "log_lines": [
+    "2026-12-28 16:08:01,932 INFO option-d.scanner: Scan selesai: {'sources_scanned': 4, 'findings': 15, 'violations': 12}"
+  ],
+  "raw_secrets_checked": 70,
+  "leaked_in_logs": 0
+}

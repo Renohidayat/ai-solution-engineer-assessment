@@ -1,0 +1,15 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\hi\Documents\Projeck\assessment\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\hi\Documents\Projeck\assessment
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 5 items
+
+option-d/tests/test_option_d.py::test_false_positive_16_digit_bukan_nik PASSED [ 20%]
+option-d/tests/test_option_d.py::test_metadata_hilang_tidak_crash_dan_picu_policy PASSED [ 40%]
+option-d/tests/test_option_d.py::test_kolom_tak_informatif_dan_freetext_terdeteksi PASSED [ 60%]
+option-d/tests/test_option_d.py::test_nilai_sensitif_tidak_bocor_ke_findings_api_ui_maupun_log PASSED [ 80%]
+option-d/tests/test_option_d.py::test_review_false_positive_dan_audit_trail PASSED [100%]
+
+============================== 5 passed in 0.93s ==============================

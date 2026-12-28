@@ -1,0 +1,26 @@
+ts,level,endpoint,payload_blob
+2026-12-01T08:01:00Z,INFO,/login,req_ok latency_ms=20
+2026-12-01T08:02:00Z,INFO,/checkout,req_ok latency_ms=119
+2026-12-01T08:03:00Z,ERROR,/login,user_email=pelanggan3@contoh.id phone=081399990003 status=timeout
+2026-12-01T08:04:00Z,INFO,/checkout,req_ok latency_ms=87
+2026-12-01T08:05:00Z,INFO,/login,req_ok latency_ms=136
+2026-12-01T08:06:00Z,INFO,/checkout,req_ok latency_ms=93
+2026-12-01T08:07:00Z,INFO,/login,req_ok latency_ms=128
+2026-12-01T08:08:00Z,INFO,/checkout,req_ok latency_ms=198
+2026-12-01T08:09:00Z,ERROR,/login,user_email=pelanggan9@contoh.id phone=081399990009 status=timeout
+2026-12-01T08:10:00Z,INFO,/checkout,req_ok latency_ms=162
+2026-12-01T08:11:00Z,INFO,/login,req_ok latency_ms=189
+2026-12-01T08:12:00Z,INFO,/checkout,order_ref=9900000000000042 retry=1
+2026-12-01T08:13:00Z,INFO,/login,req_ok latency_ms=144
+2026-12-01T08:14:00Z,INFO,/checkout,req_ok latency_ms=59
+2026-12-01T08:15:00Z,INFO,/login,req_ok latency_ms=68
+2026-12-01T08:16:00Z,INFO,/checkout,req_ok latency_ms=95
+2026-12-01T08:17:00Z,ERROR,/login,user_email=pelanggan17@contoh.id phone=081399990017 status=timeout
+2026-12-01T08:18:00Z,INFO,/checkout,req_ok latency_ms=75
+2026-12-01T08:19:00Z,INFO,/login,req_ok latency_ms=34
+2026-12-01T08:20:00Z,INFO,/checkout,req_ok latency_ms=168
+2026-12-01T08:21:00Z,INFO,/login,req_ok latency_ms=158
+2026-12-01T08:22:00Z,INFO,/checkout,req_ok latency_ms=35
+2026-12-01T08:23:00Z,INFO,/login,req_ok latency_ms=100
+2026-12-01T08:24:00Z,INFO,/checkout,req_ok latency_ms=34
+2026-12-01T08:25:00Z,INFO,/login,req_ok latency_ms=32
