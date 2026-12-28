@@ -93,7 +93,6 @@ option-c/              Agentic Workforce (state machine, approval policy, tool_l
 option-d/              Data Governance & Privacy (profil PII tanpa nilai mentah, policy check)
 run_tests.py           menjalankan pytest terpisah per folder
 .github/workflows/     CI GitHub Actions untuk python run_tests.py
-AGENTS.md              aturan kerja repo
 ```
 
 Tiap opsi berdiri sendiri dan tidak saling import; yang dipakai bersama hanya `shared/`.
