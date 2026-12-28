@@ -1,0 +1,9 @@
+﻿{
+  "status": "insufficient_evidence",
+  "role": "viewer",
+  "query": "ESCROW-VAULT-77 audit key rotation",
+  "answer": "Insufficient evidence: tidak ditemukan dukungan yang cukup pada dokumen yang dapat diakses oleh role Anda.",
+  "citations": [],
+  "injection_warning": null,
+  "fallback_used": false
+}

@@ -1,0 +1,16 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\hi\Documents\Projeck\assessment\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\hi\Documents\Projeck\assessment
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+option-b/tests/test_option_b.py::test_hanya_kewajiban_dan_larangan_yang_diekstrak PASSED [ 16%]
+option-b/tests/test_option_b.py::test_offset_menunjuk_kata_sumber_persis PASSED [ 33%]
+option-b/tests/test_option_b.py::test_deadline_beragam_tertangkap PASSED [ 50%]
+option-b/tests/test_option_b.py::test_viewer_tidak_bisa_mengakses_restricted PASSED [ 66%]
+option-b/tests/test_option_b.py::test_prompt_injection_dinetralkan PASSED [ 83%]
+option-b/tests/test_option_b.py::test_pertanyaan_tak_terjawab_dan_fallback_llm_rusak PASSED [100%]
+
+============================== 6 passed in 0.78s ==============================

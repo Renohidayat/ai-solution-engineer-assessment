@@ -1,0 +1,9 @@
+﻿{
+  "status": "insufficient_evidence",
+  "role": "compliance_officer",
+  "query": "berapa tarif pajak karbon tahun 2035?",
+  "answer": "Insufficient evidence: tidak ditemukan dukungan yang cukup pada dokumen yang dapat diakses oleh role Anda.",
+  "citations": [],
+  "injection_warning": null,
+  "fallback_used": false
+}
