@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Option D — Data Governance &amp; Privacy</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 1180px; margin: 24px auto; padding: 0 16px; color: #1f2933; }
+    .banner { background: #fff4e5; border-left: 4px solid #d97706; padding: 10px 14px; margin-bottom: 14px; }
+    .ok { background: #dcfce7; border-left: 4px solid #15803d; padding: 8px 12px; margin-bottom: 12px; }
+    .err { background: #fee2e2; border-left: 4px solid #b91c1c; padding: 8px 12px; margin-bottom: 12px; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.85rem; margin-bottom: 20px; }
+    th, td { border: 1px solid #d9e2ec; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: #f0f4f8; }
+    .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; background: #e2e8f0; }
+    .restricted, .CRITICAL { background: #fee2e2; color: #991b1b; }
+    .confidential, .HIGH { background: #fef3c7; color: #92400e; }
+    .MEDIUM { background: #e0f2fe; color: #075985; }
+    .inline { display: flex; gap: 4px; flex-wrap: wrap; }
+    input, select, button { padding: 3px 6px; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <h1>Option D: Discovery PII, Policy &amp; Review</h1>
+  <div class="banner">{{ data.disclaimer }}</div>
+  {% if msg %}<div class="ok">{{ msg }}</div>{% endif %}
+  {% if err %}<div class="err">{{ err }}</div>{% endif %}
+
+  <form method="post" action="/ui/scan" style="margin-bottom:14px">
+    <button type="submit">Jalankan Ulang Scan</button>
+  </form>
+
+  <h2>Sumber Data Terdaftar ({{ data.sources|length }})</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Nama</th><th>Domain</th><th>Akses</th><th>Owner</th><th>Deskripsi</th></tr></thead>
+    <tbody>
+      {% for s in data.sources %}
+      <tr>
+        <td><code>{{ s.source_id }}</code></td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.domain }}</td>
+        <td>{{ s.access_scope }}</td>
+        <td>{{ s.owner or "(kosong)" }}</td>
+        <td>{{ s.description or "(kosong)" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Pelanggaran Policy Dasar ({{ data.violations|length }})</h2>
+  <table>
+    <thead><tr><th>Kode</th><th>Severity</th><th>Sumber</th><th>Ringkasan</th></tr></thead>
+    <tbody>
+      {% for v in data.violations %}
+      <tr>
+        <td><code>{{ v.policy_code }}</code></td>
+        <td><span class="badge {{ v.severity }}">{{ v.severity }}</span></td>
+        <td>{{ v.source_id }}</td>
+        <td>{{ v.summary }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">Tidak ada pelanggaran policy terbuka.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Findings (Tanpa Nilai Mentah: {{ data.findings|length }})</h2>
+  <table>
+    <thead><tr><th>Sumber / Kolom</th><th>Tipe &amp; Sensitivitas</th><th>Conf.</th><th>Statistik &amp; Pola</th><th>Alasan</th><th>Status &amp; Review</th></tr></thead>
+    <tbody>
+      {% for f in data.findings %}
+      <tr>
+        <td><strong>{{ f.source_id }}</strong><br><code>{{ f.column_name }}</code></td>
+        <td>{{ f.pii_type }}<br><span class="badge {{ f.sensitivity }}">{{ f.sensitivity }}</span></td>
+        <td>{{ f.confidence }}</td>
+        <td>match: {{ f.match_count }}/{{ f.row_count }}<br>null: {{ f.null_rate }} | distinct: {{ f.distinct_count }}<br><code>{{ f.masked_pattern }}</code></td>
+        <td>{{ f.reason }}</td>
+        <td>
+          <span class="badge">{{ f.review_status }}</span>
+          {% if f.assigned_action %}<br><small>Aksi: {{ f.assigned_action }}</small>{% endif %}
+          <form method="post" action="/ui/findings/{{ f.finding_id }}/review" class="inline" style="margin-top:4px">
+            <select name="decision">
+              <option value="CONFIRMED">CONFIRMED</option>
+              <option value="FALSE_POSITIVE">FALSE_POSITIVE</option>
+              <option value="REMEDIATION_ASSIGNED">REMEDIATION_ASSIGNED</option>
+            </select>
+            <input name="action" placeholder="tindakan remediasi" size="14">
+            <button type="submit">Simpan</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Audit Trail Review</h2>
+  <table>
+    <thead><tr><th>Waktu</th><th>Finding</th><th>Actor</th><th>Status</th><th>Catatan</th></tr></thead>
+    <tbody>
+      {% for a in data.audit %}
+      <tr><td>{{ a.created_at }}</td><td>{{ a.finding_id or "-" }}</td><td>{{ a.actor }}</td><td>{{ a.old_status }} &rarr; {{ a.new_status }}</td><td>{{ a.note }}</td></tr>
+      {% else %}
+      <tr><td colspan="5">Belum ada keputusan review.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>
