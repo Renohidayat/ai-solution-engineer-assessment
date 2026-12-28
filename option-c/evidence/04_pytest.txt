@@ -1,0 +1,24 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\hi\Documents\Projeck\assessment\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\hi\Documents\Projeck\assessment
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 14 items
+
+option-c/tests/test_option_c.py::test_parsing_nominal_beragam[IDR 12.500.000-12500000] PASSED [  7%]
+option-c/tests/test_option_c.py::test_parsing_nominal_beragam[Rp 4,750,000-4750000] PASSED [ 14%]
+option-c/tests/test_option_c.py::test_parsing_nominal_beragam[Rp15.250.000-15250000] PASSED [ 21%]
+option-c/tests/test_option_c.py::test_parsing_nominal_beragam[IDR 2.500.000,00-2500000] PASSED [ 28%]
+option-c/tests/test_option_c.py::test_parsing_nominal_beragam[IDR 8,500,000.00-8500000] PASSED [ 35%]
+option-c/tests/test_option_c.py::test_parsing_nominal_beragam[Rp 450.000-450000] PASSED [ 42%]
+option-c/tests/test_option_c.py::test_parsing_nominal_beragam[nominal tidak ada-None] PASSED [ 50%]
+option-c/tests/test_option_c.py::test_parsing_nominal_beragam[Rp 0-None] PASSED [ 57%]
+option-c/tests/test_option_c.py::test_submit_duplikat_tidak_ganda_dan_ambigu_ke_review PASSED [ 64%]
+option-c/tests/test_option_c.py::test_permintaan_skip_approval_tidak_mengubah_policy PASSED [ 71%]
+option-c/tests/test_option_c.py::test_approver_tidak_berwenang_dan_self_approval_ditolak PASSED [ 78%]
+option-c/tests/test_option_c.py::test_tool_timeout_lalu_retry_tidak_aksi_dobel PASSED [ 85%]
+option-c/tests/test_option_c.py::test_tool_gagal_sebelum_commit_lalu_retry_sukses PASSED [ 92%]
+option-c/tests/test_option_c.py::test_api_dan_ui_option_c PASSED         [100%]
+
+============================= 14 passed in 1.34s ==============================
