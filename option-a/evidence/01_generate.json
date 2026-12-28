@@ -1,0 +1,10 @@
+﻿{
+  "generated": {
+    "customers": 244,
+    "devices": 209,
+    "logins": 1700,
+    "transactions": 2213,
+    "reviewed_outcomes": 36
+  },
+  "seed": 42
+}

@@ -1,0 +1,79 @@
+﻿{
+  "ingest": {
+    "customers": {
+      "inserted": 240,
+      "duplicate": 2,
+      "quarantined": 2
+    },
+    "devices": {
+      "inserted": 209,
+      "duplicate": 0,
+      "quarantined": 0
+    },
+    "logins": {
+      "inserted": 1695,
+      "duplicate": 3,
+      "quarantined": 2
+    },
+    "transactions": {
+      "inserted": 2207,
+      "duplicate": 3,
+      "quarantined": 3
+    },
+    "reviewed_outcomes": {
+      "inserted": 36,
+      "duplicate": 0,
+      "quarantined": 0
+    }
+  },
+  "quarantine": {
+    "total": 15,
+    "by_reason": [
+      {
+        "source_file": "customers.csv",
+        "reason": "duplicate_in_file",
+        "count": 2
+      },
+      {
+        "source_file": "customers.csv",
+        "reason": "invalid_identifier",
+        "count": 2
+      },
+      {
+        "source_file": "logins.csv",
+        "reason": "duplicate_in_file",
+        "count": 3
+      },
+      {
+        "source_file": "logins.csv",
+        "reason": "invalid_identifier",
+        "count": 1
+      },
+      {
+        "source_file": "logins.csv",
+        "reason": "invalid_timestamp",
+        "count": 1
+      },
+      {
+        "source_file": "transactions.csv",
+        "reason": "duplicate_in_file",
+        "count": 3
+      },
+      {
+        "source_file": "transactions.csv",
+        "reason": "invalid_amount",
+        "count": 1
+      },
+      {
+        "source_file": "transactions.csv",
+        "reason": "invalid_identifier",
+        "count": 1
+      },
+      {
+        "source_file": "transactions.csv",
+        "reason": "unknown_customer",
+        "count": 1
+      }
+    ]
+  }
+}

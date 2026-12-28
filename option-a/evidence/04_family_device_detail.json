@@ -1,0 +1,51 @@
+{
+  "as_of": "2026-11-30T23:59:59Z",
+  "customer_id": "CUST-0019",
+  "segment": "merchant",
+  "rule_score": 0,
+  "alt_score": 9,
+  "method_version": "rule-v1",
+  "alt_method_version": "robust-zscore-v1",
+  "reason_codes": [
+    "FAMILY_SHARED_TOLERATED"
+  ],
+  "features": {
+    "tx_velocity_24h": 0,
+    "amount_spike_ratio": 1.1,
+    "failed_login_ratio_7d": 0.0,
+    "shared_device_excess": 0,
+    "foreign_or_large_cashout_7d": 0
+  },
+  "evidence": {
+    "recent_txs": [
+      {
+        "tx_id": "TX-00243",
+        "ts": "2026-11-27T21:12:00Z",
+        "amount_idr": 64527,
+        "channel": "transfer",
+        "device_id": "DEV-0004"
+      }
+    ],
+    "recent_logins": [
+      {
+        "event_id": "EVT-00183",
+        "ts": "2026-11-27T21:12:00Z",
+        "ip_country": "ID",
+        "status": "ok",
+        "device_id": "DEV-0004"
+      }
+    ],
+    "max_other_accounts_on_device": 2,
+    "family_tolerated": true,
+    "fails_7d": 0
+  },
+  "legacy_blocked_context": 0,
+  "post_period_outcomes_context": [
+    {
+      "reviewed_at": "2026-12-06T09:00:00Z",
+      "outcome": "inconclusive",
+      "note": "review manual pasca-periode (bukan data latih)"
+    }
+  ],
+  "disclaimer": "Skor adalah prioritas review manusia, bukan bukti fraud. legacy_blocked dan reviewed_outcomes tidak dipakai dalam perhitungan skor."
+}
